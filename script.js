@@ -2,6 +2,8 @@
   "use strict";
 
   const INCH_TO_SQM = 0.00064516;
+  const SQFT_TO_SQM = 0.09290304;
+  const SQM_TO_SQFT = 10.7639104167;
 
   // Inputs
   const unitSelect = document.getElementById("unit");
@@ -9,6 +11,8 @@
   const widthInput = document.getElementById("width");
   const ratePerSqmInput = document.getElementById("rate-per-sqm");
   const numMatsInput = document.getElementById("num-mats");
+  const sqftInput = document.getElementById("sqft-input");
+  const sqmInput = document.getElementById("sqm-input");
 
   // Unit labels
   const lengthUnitLabel = document.getElementById("length-unit-label");
@@ -19,6 +23,8 @@
   const widthError = document.getElementById("width-error");
   const rateError = document.getElementById("rate-error");
   const matsError = document.getElementById("mats-error");
+  const sqftError = document.getElementById("sqft-error");
+  const sqmError = document.getElementById("sqm-error");
 
   // Result elements - Section 1
   const resUnit = document.getElementById("res-unit");
@@ -36,9 +42,14 @@
   const resNumMats = document.getElementById("res-num-mats");
   const resTotalSqm = document.getElementById("res-total-sqm");
 
+  // Result elements - Section 4
+  const resSqftToSqm = document.getElementById("res-sqft-to-sqm");
+  const resSqmToSqft = document.getElementById("res-sqm-to-sqft");
+
   // Action buttons
   const copyBtn = document.getElementById("copy-btn");
   const clearBtn = document.getElementById("clear-btn");
+  const clearConversionBtn = document.getElementById("clear-conversion-btn");
   const copyStatus = document.getElementById("copy-status");
 
   /**
@@ -156,6 +167,24 @@
     } else {
       resTotalSqm.textContent = "—";
     }
+
+    // Section 4: Area Unit Conversion
+    const sqftState = validatePositiveInput(sqftInput, sqftError, "Area in SQFT");
+    const sqmState = validatePositiveInput(sqmInput, sqmError, "Area in SQM");
+
+    resSqftToSqm.textContent = sqftState.valid
+      ? `${formatSqm(sqftState.value * SQFT_TO_SQM)} SQM`
+      : "—";
+
+    resSqmToSqft.textContent = sqmState.valid
+      ? `${formatSqm(sqmState.value * SQM_TO_SQFT)} SQFT`
+      : "—";
+  }
+
+  function handleClearConversion() {
+    sqftInput.value = "";
+    sqmInput.value = "";
+    calculateAndRender();
   }
 
   function handleClear() {
@@ -164,6 +193,8 @@
     widthInput.value = "";
     ratePerSqmInput.value = "";
     numMatsInput.value = "";
+    sqftInput.value = "";
+    sqmInput.value = "";
     copyStatus.textContent = "";
     calculateAndRender();
     lengthInput.focus();
@@ -205,14 +236,21 @@
   }
 
   // Event listeners
-  [unitSelect, lengthInput, widthInput, ratePerSqmInput, numMatsInput].forEach(
-    (el) => {
-      el.addEventListener("input", calculateAndRender);
-      el.addEventListener("change", calculateAndRender);
-    }
-  );
+  [
+    unitSelect,
+    lengthInput,
+    widthInput,
+    ratePerSqmInput,
+    numMatsInput,
+    sqftInput,
+    sqmInput,
+  ].forEach((el) => {
+    el.addEventListener("input", calculateAndRender);
+    el.addEventListener("change", calculateAndRender);
+  });
 
   clearBtn.addEventListener("click", handleClear);
+  clearConversionBtn.addEventListener("click", handleClearConversion);
   copyBtn.addEventListener("click", handleCopy);
 
   // Initial render

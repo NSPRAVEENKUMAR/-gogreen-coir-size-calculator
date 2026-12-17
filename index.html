@@ -170,6 +170,66 @@
         </div>
       </section>
 
+      <!-- SECTION 4: AREA UNIT CONVERSION -->
+      <section class="calc-section section-conversion" aria-labelledby="section4-heading">
+        <div class="section-header">
+          <span class="section-tag">Section 4</span>
+          <h2 id="section4-heading">Area Unit Conversion</h2>
+        </div>
+
+        <div class="conversion-grid">
+          <!-- SQFT -> SQM -->
+          <div class="conversion-box">
+            <h3 class="conversion-subtitle">Square Feet to Square Meter (SQFT &rarr; SQM)</h3>
+            <div class="field-group">
+              <label for="sqft-input">Area in Square Feet (SQFT)</label>
+              <input
+                type="number"
+                id="sqft-input"
+                name="sqft_input"
+                min="0.0001"
+                step="any"
+                placeholder="e.g. 100"
+                inputmode="decimal"
+              />
+              <span class="error-msg" id="sqft-error" role="alert"></span>
+            </div>
+            <div class="result-card highlight-card conversion-result" aria-live="polite">
+              <span class="result-label">Area in Square Meter (SQM)</span>
+              <span class="result-value" id="res-sqft-to-sqm">—</span>
+            </div>
+          </div>
+
+          <!-- SQM -> SQFT -->
+          <div class="conversion-box">
+            <h3 class="conversion-subtitle">Square Meter to Square Feet (SQM &rarr; SQFT)</h3>
+            <div class="field-group">
+              <label for="sqm-input">Area in Square Meter (SQM)</label>
+              <input
+                type="number"
+                id="sqm-input"
+                name="sqm_input"
+                min="0.0001"
+                step="any"
+                placeholder="e.g. 100"
+                inputmode="decimal"
+              />
+              <span class="error-msg" id="sqm-error" role="alert"></span>
+            </div>
+            <div class="result-card highlight-card conversion-result" aria-live="polite">
+              <span class="result-label">Area in Square Feet (SQFT)</span>
+              <span class="result-value" id="res-sqm-to-sqft">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-actions">
+          <button type="button" id="clear-conversion-btn" class="btn btn-secondary btn-sm">
+            Clear Area Conversion
+          </button>
+        </div>
+      </section>
+
       <!-- ACTION BUTTONS -->
       <div class="actions-bar">
         <button type="button" id="copy-btn" class="btn btn-primary">
