@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Go Green Coir – Size, Rate &amp; Total SQM Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <div class="brand-badge">GO GREEN COIR</div>
+      <h1>Go Green Coir Size Calculator</h1>
+      <p class="subtitle">Industrial Mat Size, SQM per Mat, Rate &amp; Total SQM Calculator</p>
+    </header>
+
+    <main class="calculator-container">
+      <!-- SECTION 1: SIZE & SQM CALCULATION -->
+      <section class="calc-section" aria-labelledby="section1-heading">
+        <div class="section-header">
+          <span class="section-tag">Section 1</span>
+          <h2 id="section1-heading">Size &amp; SQM Calculation</h2>
+        </div>
+
+        <div class="input-grid">
+          <div class="field-group">
+            <label for="unit">Unit</label>
+            <select id="unit" name="unit">
+              <option value="CM" selected>CM (Centimetres)</option>
+              <option value="Inch">Inch (Inches)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="length">Length (<span id="length-unit-label">CM</span>)</label>
+            <input
+              type="number"
+              id="length"
+              name="length"
+              min="0.0001"
+              step="any"
+              placeholder="e.g. 45"
+              inputmode="decimal"
+            />
+            <span class="error-msg" id="length-error" role="alert"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="width">Width (<span id="width-unit-label">CM</span>)</label>
+            <input
+              type="number"
+              id="width"
+              name="width"
+              min="0.0001"
+              step="any"
+              placeholder="e.g. 76"
+              inputmode="decimal"
+            />
+            <span class="error-msg" id="width-error" role="alert"></span>
+          </div>
+        </div>
+
+        <!-- SECTION 1 RESULTS -->
+        <div class="results-panel" aria-live="polite">
+          <h3 class="results-title">Size &amp; SQM Results</h3>
+          <div class="results-grid">
+            <div class="result-card">
+              <span class="result-label">Selected Unit</span>
+              <span class="result-value" id="res-unit">CM</span>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Length</span>
+              <span class="result-value" id="res-length">—</span>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Width</span>
+              <span class="result-value" id="res-width">—</span>
+            </div>
+            <div class="result-card highlight-card">
+              <span class="result-label">SQM per Mat</span>
+              <span class="result-value" id="res-sqm-per-mat">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: RATE CALCULATION -->
+      <section class="calc-section section-rate" aria-labelledby="section2-heading">
+        <div class="section-header">
+          <span class="section-tag">Section 2</span>
+          <h2 id="section2-heading">Rate Calculation</h2>
+        </div>
+
+        <div class="input-grid single-input-grid">
+          <div class="field-group">
+            <label for="rate-per-sqm">Rate per SQM (₹)</label>
+            <input
+              type="number"
+              id="rate-per-sqm"
+              name="rate_per_sqm"
+              min="0.0001"
+              step="any"
+              placeholder="e.g. 500"
+              inputmode="decimal"
+            />
+            <span class="error-msg" id="rate-error" role="alert"></span>
+          </div>
+        </div>
+
+        <!-- SECTION 2 RESULTS -->
+        <div class="results-panel" aria-live="polite">
+          <h3 class="results-title">Rate Results</h3>
+          <div class="results-grid rate-results-grid">
+            <div class="result-card">
+              <span class="result-label">SQM per Mat <small>(from Section 1)</small></span>
+              <span class="result-value" id="res-rate-sqm-per-mat">—</span>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Rate per SQM (₹)</span>
+              <span class="result-value" id="res-rate-per-sqm">—</span>
+            </div>
+            <div class="result-card final-rate-card">
+              <span class="result-label">Price per Piece (₹)</span>
+              <span class="result-value final-rate-value" id="res-price-per-piece">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: TOTAL SQM CALCULATION -->
+      <section class="calc-section section-total-sqm" aria-labelledby="section3-heading">
+        <div class="section-header">
+          <span class="section-tag">Section 3</span>
+          <h2 id="section3-heading">Total SQM Calculation</h2>
+        </div>
+
+        <div class="input-grid single-input-grid">
+          <div class="field-group">
+            <label for="num-mats">Number of Mats</label>
+            <input
+              type="number"
+              id="num-mats"
+              name="num_mats"
+              min="1"
+              step="1"
+              placeholder="e.g. 1000"
+              inputmode="numeric"
+            />
+            <span class="error-msg" id="mats-error" role="alert"></span>
+          </div>
+        </div>
+
+        <!-- SECTION 3 RESULTS -->
+        <div class="results-panel" aria-live="polite">
+          <h3 class="results-title">Total SQM Results</h3>
+          <div class="results-grid rate-results-grid">
+            <div class="result-card">
+              <span class="result-label">SQM per Mat <small>(from Section 1)</small></span>
+              <span class="result-value" id="res-total-sqm-per-mat">—</span>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Number of Mats</span>
+              <span class="result-value" id="res-num-mats">—</span>
+            </div>
+            <div class="result-card final-rate-card">
+              <span class="result-label">TOTAL SQM REQUIRED</span>
+              <span class="result-value final-rate-value" id="res-total-sqm">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTION BUTTONS -->
+      <div class="actions-bar">
+        <button type="button" id="copy-btn" class="btn btn-primary">
+          Copy Results
+        </button>
+        <button type="button" id="clear-btn" class="btn btn-secondary">
+          Clear / Reset
+        </button>
+      </div>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="site-footer">
+      <p>Go Green Coir &bull; Local Browser Calculator &bull; No data leaves your device</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
